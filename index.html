@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviso de Privacidad - NeuroDrive</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --text-color: #333333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --accent-color: #007bff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .privacy-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        p, li {
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="privacy-card">
+        <h1>Aviso de Privacidad</h1>
+        <div class="subtitle">Última actualización: <span id="fecha-actual"></span></div>
+
+        <p>El equipo de desarrollo <strong>InnovaTech</strong>, responsable del ecosistema tecnológico <strong>NeuroDrive</strong>, es el responsable del uso y protección de sus datos personales, y al respecto le informamos lo siguiente:</p>
+
+        <h2>1. Datos Personales que Recabamos</h2>
+        <p>Para llevar a cabo las finalidades descritas en el presente aviso de privacidad, utilizaremos las siguientes categorías de datos personales a través de nuestra aplicación móvil y sistema IoT:</p>
+        <ul>
+            <li><strong>Datos de Identificación:</strong> Nombre, apellidos y correo electrónico para el registro corporativo B2B.</li>
+            <li><strong>Datos de Telemetría Embebida (IoT):</strong> Métricas técnicas sobre la duración del parpadeo (en milisegundos) y niveles de fatiga analizados perimetralmente.</li>
+            <li><strong>Datos de Contacto de Emergencia:</strong> Teléfono móvil del familiar asociado para el envío automático de alertas remotas.</li>
+        </ul>
+
+        <h2>2. Finalidades del Tratamiento de Datos</h2>
+        <p>Los datos personales que recabamos de usted los utilizaremos para las siguientes finalidades primarias, las cuales son necesarias para el servicio solicitado:</p>
+        <ul>
+            <li>Monitorear en tiempo real el estado de alerta del conductor para prevenir accidentes viales por somnolencia.</li>
+            <li>Enviar notificaciones push inmediatas a través de Firebase Cloud Messaging a los familiares registrados en situaciones de riesgo crítico (Nivel Rojo).</li>
+            <li>Permitir a los administradores de flotillas la gestión interna de sus turnos y unidades.</li>
+            <li>Almacenar bitácoras históricas para alimentar el módulo analítico de minería de datos (agrupamiento estadístico) con el fin de identificar perfiles de riesgo.</li>
+        </ul>
+
+        <h2>3. Transferencia de Datos</h2>
+        <p>Le informamos que sus datos personales no serán compartidos, vendidos ni transferidos a terceras partes, empresas ajenas o autoridades, salvo aquellas excepciones obligatorias impuestas por las leyes vigentes o por requerimientos técnicos del uso del broker MQTT y los servicios de la nube de Firebase, los cuales cuentan con sus propios estándares de seguridad.</p>
+
+        <h2>4. Derechos ARCO</h2>
+        <p>Usted tiene derecho a conocer qué datos personales tenemos de usted, para qué los utilizamos y las condiciones del uso que les damos (Acceso). Asimismo, es su derecho solicitar la corrección de su información (Rectificación), que la eliminemos de nuestros registros o bases de datos (Cancelación), así como oponerse al uso de sus datos para fines específicos (Oposición). Estos se conocen como Derechos ARCO.</p>
+        <p>Para el ejercicio de cualquiera de los derechos ARCO, usted deberá presentar la solicitud respectiva enviando un correo electrónico a: <strong>christianmendoza.dev@gmail.com</strong>.</p>
+
+        <h2>5. Seguridad de los Datos</h2>
+        <p>Nos comprometemos a garantizar la confidencialidad de sus datos. Las contraseñas de acceso están protegidas irreversiblemente mediante algoritmos de cifrado de grado industrial (Bcrypt), y las transmisiones de alertas se ejecutan bajo protocolos ligeros y seguros.</p>
+
+        <h2>6. Cambios al Aviso de Privacidad</h2>
+        <p>El presente aviso de privacidad puede sufrir modificaciones, cambios o actualizaciones derivadas de nuevos requerimientos legales o de nuestras propias necesidades técnicas por actualizaciones en la app de Flutter o el firmware de la ESP32. Nos comprometemos a mantenerlo informado sobre estos cambios a través de las actualizaciones directas en la tienda Google Play Store.</p>
+    </div>
+    
+    <div class="footer">
+        © <span id="year-actual"></span> NeuroDrive - Equipo InnovaTech. Todos los derechos reservados.
+    </div>
+</div>
+
+<script>
+    // JavaScript para automatizar las fechas de forma limpia y dinámica
+    document.addEventListener("DOMContentLoaded", function() {
+        const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+        const fecha = new Date();
+        
+        // Coloca la fecha formateada en el subtítulo (ej: 24 de junio de 2026)
+        document.getElementById("fecha-actual").textContent = fecha.toLocaleDateString('es-ES', opciones);
+        
+        // Coloca el año actual en el copyright del pie de página
+        document.getElementById("year-actual").textContent = fecha.getFullYear();
+    });
+</script>
+
+</body>
+</html>
